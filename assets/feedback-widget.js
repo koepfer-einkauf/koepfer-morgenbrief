@@ -18,6 +18,7 @@
 
   const captchaStyles = document.createElement("style");
   captchaStyles.textContent = `
+    .story:has(> .source ~ .source) > .source{display:inline-block;margin-right:.65rem}
     .feedback{flex-wrap:wrap}
     .koepfer-captcha-fallback{width:100%;margin-top:10px;padding:12px;border:1px solid var(--line,#d8d0c2);border-radius:6px;background:#fff;overflow:hidden}
     .koepfer-captcha-fallback[hidden]{display:none}
@@ -228,7 +229,14 @@
       </div>`;
     const fallbackHost = createCaptchaFallback("Bitte bestätigen, dass Sie kein Roboter sind:");
     feedback.append(fallbackHost);
-    source.insertAdjacentElement("afterend", feedback);
+    for (const link of story.querySelectorAll(".source[href]")) {
+      const separator = link.nextSibling;
+      if (separator?.nodeType === Node.TEXT_NODE && separator.textContent.trim() === "·" &&
+          link.nextElementSibling?.matches(".source[href]")) {
+        separator.remove();
+      }
+    }
+    story.append(feedback);
 
     const buttons = [...feedback.querySelectorAll(".feedback-button")];
     const status = feedback.querySelector(".feedback-status");
