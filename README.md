@@ -1,6 +1,6 @@
 # KOEPFER Morgenbrief
 
-Stand: 1. Oktober 2026
+Stand: 14. Dezember 2026
 
 ## Projektzweck
 
@@ -20,7 +20,7 @@ Produktiver Branch:
 
 ## Aktueller Betriebsmodus
 
-Der automatisierte Lauf startet montags bis freitags um 06:00 Uhr in der Zeitzone Europe/Berlin.
+Der automatisierte Lauf startet montags bis freitags um 05:00 Uhr in der Zeitzone Europe/Berlin.
 
 Jeder reguläre Werktagslauf soll eine vollständige neue Ausgabe veröffentlichen. Wenn das zuerst ausgewählte Titelmotiv nicht verwendbar ist, sind weitere zulässige authentische Fotomotive zu prüfen, statt den Tagesbrief allein wegen des Motivs entfallen zu lassen. Es gibt keine grafische Ausweichlösung.
 
@@ -93,9 +93,9 @@ Ein Update zu einer bereits produktiv berichteten Entwicklung wird nur veröffen
 ## Täglicher Ablauf
 
 1. Aktuelle produktive Dateien und Regeln über GitHub lesen.
-2. Zentrale Feedback Komponente prüfen.
-3. `feedback-summary.json` lesen.
-4. Aktuelle Bewertungen und Wünsche zusätzlich direkt aus Supabase prüfen.
+2. Die Einbindung der zentralen Feedback-Komponente lokal ohne Datenübertragung prüfen.
+3. `feedback-summary.json` im Repository lesen, sofern vorhanden.
+4. Nur datierte Bewertungen und Wünsche aus dieser Datei berücksichtigen, die höchstens fünf Kalendertage alt sind.
 5. Breiten deutschen Nachrichtencheck bei Tagesschau, n-tv, ZDFheute, Handelsblatt, WirtschaftsWoche, FAZ und Reuters durchführen.
 6. Neue Fachmeldungen und Primärquellen recherchieren.
 7. Vor Themenabschluss einen Vollständigkeitscheck auf große deutsche Wirtschafts, Industrie und Automotive Ereignisse durchführen.
@@ -124,17 +124,9 @@ Jede produktive Root Ausgabe lädt unmittelbar vor `</body>` weiterhin:
 
 `<script src="/koepfer-morgenbrief/assets/feedback-widget.js" defer></script>`
 
-Die Website speichert Bewertungen und Themenwünsche in Supabase.
+Bis zur ausdrücklichen Freigabe durch den KOEPFER Einkauf greift die Morgenbrief-Automatisierung nicht auf Supabase zu. Sie führt keine Abfragen, Schreibvorgänge, Synchronisationen oder Verbindungstests durch. Auch bei Browserprüfungen sind Anfragen an Supabase zu blockieren.
 
-Die maßgebliche Tabelle ist `article_feedback`.
-
-Das verwendete Schema besteht aus:
-
-* `article_id`
-* `edition_date`
-* `topic`
-* `vote`
-* `session_hash`
+Als einzige Feedbackquelle dient vorerst die vorhandene Datei `feedback-summary.json` im Repository. Fehlt die Datei oder enthält sie keine verwertbaren Einträge, läuft die Veröffentlichung ohne Feedback weiter. Prüfungen, die einen Datenbankzugriff erfordern, entfallen vorerst. Die Feedbackfunktionen der Website bleiben unverändert.
 
 Bewertungen werden redaktionell nur innerhalb von 5 Kalendertagen ab dem Zeitpunkt der Abgabe berücksichtigt.
 
