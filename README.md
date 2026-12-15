@@ -30,6 +30,57 @@ Jede neue Ausgabe erscheint direkt auf `main` in der `index.html` im Repository-
 
 Der Ordner `testumgebung/` wird im produktiven Morgenbrief niemals verändert. Er wird weder archiviert noch als produktive Quelle für bereits veröffentlichte Meldungen behandelt.
 
+## Wiederherstellung der Automatisierung
+
+Die Aufgabe läuft in ChatGPT. GitHub Pages veröffentlicht die Website. Falls die Aufgabe oder der ursprüngliche Chat fehlt, lässt sich die Aufgabe mit den folgenden Einstellungen und dem vollständigen Auftrag am Ende dieser Datei wieder einrichten.
+
+### Einstellungen
+
+| Einstellung | Wert |
+| --- | --- |
+| Aufgabenname | KOEPFER Morgenbrief veröffentlichen |
+| Status | Aktiv, unbefristet |
+| Ausführung | Montag bis Freitag um 05:00 Uhr, exakte Startzeit |
+| Zeitzone | `Europe/Berlin` mit automatischer Sommer- und Winterzeit |
+| Ausgabe | [Produktive Startseite](https://koepfer-einkauf.github.io/koepfer-morgenbrief/) über `index.html` auf `main` |
+| Rückmeldung | Nach jedem Lauf auf Deutsch im zugehörigen Chat |
+| Feedback | Supabase für die Automatisierung gesperrt. Nur aktuelle Einträge aus `feedback-summary.json` verwenden. |
+
+Gesicherter Zeitplan im iCalendar-Format
+
+```ical
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Berlin:20261215T050000
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+END:VEVENT
+```
+
+Der 15. Dezember 2026 ist der ursprüngliche Starttermin. Bei einer Neueinrichtung den nächsten noch ausstehenden Termin um 05:00 Uhr Berliner Zeit wählen. Keine früheren Ausgaben automatisch nachholen.
+
+### Aufgabe wieder einrichten
+
+1. In ChatGPT nach der Aufgabe „KOEPFER Morgenbrief veröffentlichen“ suchen. Eine vorhandene Aufgabe prüfen und bei Bedarf aktualisieren oder fortsetzen. Nur bei fehlender Aufgabe eine neue anlegen. Es darf nur einen aktiven Veröffentlichungsauftrag geben.
+2. GitHub-Zugriff auf `koepfer-einkauf/koepfer-morgenbrief` prüfen. Für den produktiven Lauf sind Lese- und Schreibzugriff auf `main`, Webrecherche und die Möglichkeit zur Bildprüfung erforderlich. Die regulären GitHub-Schritte des Morgenbriefs sollen im Rahmen der eingerichteten Berechtigungen ohne einzelne Rückfragen laufen. Zugänge und Freigaben werden separat verwaltet. Keine Zugangsdaten, privaten Chat-Links oder Schlüssel im Repository speichern.
+3. Den [vollständigen Auftrag](#vollständiger-auftrag) in die Aufgabe übernehmen. Den Zeitplan separat einstellen und die nächste Ausführung kontrollieren. Falls der ursprüngliche Chat fehlt, einen neuen Arbeitschat für die Statusmeldungen verwenden.
+4. Vor dem ersten Lauf die produktive `index.html`, das letzte Ausgabedatum, die neueste Archivdatei und `archive/index.json` miteinander vergleichen. Besteht die heutige Ausgabe bereits, nur die Veröffentlichung kontrollieren. Bei einem abgebrochenen Lauf zuerst prüfen, welche Schritte abgeschlossen sind. Fehlende Schritte ergänzen, ohne frühere Archivdateien zu überschreiben.
+5. Nach dem ersten Lauf den Hauptlink ohne Anmeldung abrufen. Datum, Hauptmeldung, Bildnachweis, Quellenverzeichnis, Karte und Archiv gemäß den Prüfregeln weiter unten kontrollieren. Im Status zwischen einer gespeicherten Änderung auf GitHub und der tatsächlich erreichbaren Ausgabe unterscheiden.
+
+### Layout und Dateien wiederherstellen
+
+Als Referenz dient die [Ausgabe vom 15. Dezember 2026 im Git-Verlauf](https://github.com/koepfer-einkauf/koepfer-morgenbrief/blob/f888b83656538bcdb0c61c92634fdc737eb1114f/index.html). Sie enthält das bestätigte Quellenverzeichnis und den Bildnachweis am unteren Bildrand. Für den normalen Betrieb bleibt die aktuelle produktive Startseite die Mastervorlage.
+
+Bei beschädigtem Layout nur die betroffenen Abschnitte mit der letzten intakten Version vergleichen und gezielt wiederherstellen. Aktuelle Meldungen, Datum und neuere Archivstände bewahren. Die Referenzausgabe dient auch bei der Bildauswahl nur als Gestaltungsbeispiel.
+
+| Bestandteil | Dateien und Verzeichnisse |
+| --- | --- |
+| Startseite, Layout und Karte | `index.html` |
+| Logo und dauerhaft verfügbare Titelbilder | `assets/koepfer-logo.svg`, `assets/lead/` |
+| Quellen und Bildnachweis | `#quellen ol.sources`, `figure.lead-photo > figcaption.lead-photo-credit` in `index.html` |
+| Archiv und Kalender | `archive/index.html`, `archive/index.json`, `archive/YYYY-MM-DD.html`, `kalender/index.html` |
+| Feedback und Themenwünsche | `assets/feedback-widget.js`, `feedback-summary.json` |
+
+Bei dauerhaften Änderungen an Auftrag oder Zeitplan die aktive Aufgabe und die Sicherung in dieser README gemeinsam aktualisieren. Anschließend die gespeicherten Fassungen vergleichen.
+
 ## Redaktioneller Auftrag
 
 Jede Ausgabe recherchiert aktuelle Meldungen, fasst sie knapp zusammen und ordnet sie aus Sicht des KOEPFER Einkaufs ein.
@@ -353,3 +404,11 @@ Die Root Ausgabe ist produktiv und stabil zu halten.
 Aktualität darf nicht zu unbeabsichtigten Änderungen an Design, Navigation, Archiv, Feedback, Themenwunsch oder Kartenfunktion führen.
 
 Relevanz, Aktualität, Belegqualität und transparente Unsicherheit stehen über bloßer Meldungsmenge.
+
+## Vollständiger Auftrag
+
+Den folgenden Text bei der Wiederherstellung als Auftrag in ChatGPT einfügen. Die ausführlichen Vorgaben dieser README gehören zum Auftrag.
+
+```text
+Erstelle und veröffentliche den vollständigen KOEPFER Morgenbrief für das heutige Berliner Datum. Lies dafür zuerst über GitHub die aktuelle README.md vollständig und die produktiven Dateien in koepfer-einkauf/koepfer-morgenbrief auf main. Der hier konfigurierte Start um 05:00 Uhr hat Vorrang vor der Uhrzeit in der README. Veröffentliche jede neue Ausgabe als produktive Startseite in der Datei index.html im Repository-Stamm auf main. Verwende immer den festen Hauptlink https://koepfer-einkauf.github.io/koepfer-morgenbrief/ und nenne ihn im Status. Ein Entwurf allein genügt nicht. Bewahre das bestätigte Layout vom 15.12.2026 einschließlich des kompakten Quellenverzeichnisses gemäß README. Desktop zweispaltig, bis 640 px einspaltig, pro Meldung Titel und direkt darunter normale Inline-Links nebeneinander ohne Artikelklasse source. Weitere Quellen als kompakte Einzelzeilen. Prüfe Nummerierung, Titel, Links und CSS vor und nach Veröffentlichung. Nutze das bewährte Layout mit aktuellen Meldungen, konkreten Auswirkungen für den Einkauf, direkten Quellenlinks und passenden Kartenmarkern. Bis zur ausdrücklichen erneuten Freigabe durch den Nutzer gilt vorrangig vor der README für diesen Lauf und alle Folgeläufe: Kein Zugriff auf Supabase, keine Abfragen, Schreibvorgänge, Synchronisationen oder Verbindungstests. Unterbinde auch Supabase-Anfragen bei Browserprüfungen. Überspringe alle davon abhängigen Prüfungen ohne die Veröffentlichung zu blockieren. Berücksichtige für Feedback nur bereits im Repository vorhandene, datierte und nach README noch aktuelle Einträge aus feedback-summary.json, soweit verfügbar. Belasse die Feedbackfunktionen der Website unverändert und prüfe sie nur lokal ohne Datenübertragung. Prüfe anhand der produktiven index.html, ob die Tagesausgabe bereits vorliegt, und vermeide Doppelveröffentlichungen und doppelte Archivierung. Befolge die redaktionellen und technischen Vorgaben der README für diesen Bericht einschließlich Feedbackprüfung, aktueller Webrecherche und deutschem Nachrichtencheck, Quellen und Dublettenprüfung, Einkaufsbewertung, Lieferantenradar, regionalen Nachrichten, Rohstoffmonitor, Karte, Mastervorlage und authentischem, zur Veröffentlichung und Archivierung zulässigem Titelbild. Suche zuerst aktuelle, thematisch präzise Originalfotos aus Presseportalen und anderen geeigneten Quellen. Vergleiche die Titelmotive der letzten zehn produktiven Ausgaben, vermeide Wiederholungen und nutze Wikipedia oder Wikimedia Commons nur als Ausweichquelle. Zeige den vorgeschriebenen Bildnachweis kurz und lesbar am unteren Bildrand im bestehenden figcaption.lead-photo-credit mit verlinktem Urheber, Quelle und Lizenz gemäß README. Behalte das übrige Layout bei. Keine vertraulichen Daten veröffentlichen. Führe die vorgeschriebenen visuellen und funktionalen Prüfungen durch. Archiviere die vorherige Ausgabe und aktualisiere Archiv und produktive Root-Ausgabe nach Anleitung direkt auf main. Vor jedem Schreibvorgang Ziel neu lesen, aktuellen Blob-SHA verwenden bzw. freien Pfad prüfen. testumgebung/ unangetastet lassen. Ist die Browserprüfung trotz erneutem Versuch technisch nicht verfügbar, führe die Ersatzprüfungen der README einschließlich direkter Sichtung des Originalfotos durch und veröffentliche bei erfolgreicher technischer Prüfung trotzdem am Hauptlink. Melde ausstehende Sichtprüfungen offen. Bei erkannten Mängeln nachbessern. Bei anderen nicht bestandenen Pflichtprüfungen bisherige Root-Ausgabe beibehalten. Prüfe nach Deployment https://koepfer-einkauf.github.io/koepfer-morgenbrief/ und Archiv gemäß README sowie den Änderungsumfang. Bestätige die Veröffentlichung erst nach Abruf der öffentlichen Startseite mit heutigem Datum und neuer Hauptmeldung. Melde hier auf Deutsch Datum, Veröffentlichungsstatus, Link, wichtigste Themen und gegebenenfalls konkrete Hindernisse oder ausstehende Prüfungen.
+```
