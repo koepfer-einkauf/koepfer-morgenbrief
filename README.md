@@ -195,7 +195,7 @@ Tagesabhängig geändert werden nur:
 * Quellen und Verlinkungen
 * redaktionelle Kennzahlen
 * Karteninhalte
-* thematisch passendes Titelbild, vorzugsweise ein rechtssicher nutzbares Originalfoto
+* aktuelles, zum Hauptthema passendes Originalfoto mit Bildnachweis am unteren Bildrand
 
 Das KOEPFER Logo bleibt unverändert:
 
@@ -216,11 +216,15 @@ Maßgeblich ist die korrigierte Darstellung vom 15. Dezember 2026. Die aktuelle 
 
 **Verbindlich für jede reguläre werktägliche Ausgabe: Ausschließlich ein echtes Foto als Titelbild. Niemals eine Grafik, Illustration, SVG Ausweichillustration, KI generiertes Bild, Fotomontage oder künstlich erzeugtes fotorealistisches Motiv als Ersatz veröffentlichen.** Ein Fehlen eines geeigneten Fotos erlaubt ausdrücklich keine Ausnahme.
 
-Das Foto muss konkret, eindeutig und sichtbar zur ersten Hauptmeldung passen. Es zeigt die tatsächlich betroffene Person, das richtige Unternehmen, Werk, Produkt, Fahrzeug oder Ereignis. Das genaue Nachrichtenartikelfoto ist nicht erforderlich. Keine beliebigen Symbolfotos, irreführenden Motive oder fast identischen Wiederholungen an aufeinanderfolgenden Tagen. Die Themenpriorität richtet sich weiter nach Nachrichtenrelevanz und nicht nach Fotoverfügbarkeit.
+Für jede Ausgabe zuerst nach einem aktuellen Originalfoto zur konkreten Meldung suchen. Vorrang haben Aufnahmen vom Ereignis, vom betroffenen Werk, Produkt oder Fahrzeug und aktuelle Aufnahmen der beteiligten Personen. Presseportale von Unternehmen, Verbänden, Gewerkschaften und Behörden sowie weitere geeignete Fotoquellen nutzen. Bei vergleichbarer Eignung die aktuellere Aufnahme wählen. Die redaktionelle Relevanz bestimmt die Themenauswahl.
 
-**Bildrechte vor jeder Veröffentlichung nachweisen:** Bevorzugt ein echtes Originalfoto aus einer offiziellen Unternehmens- oder Behördenquelle, deren Nutzungsbedingungen die konkrete öffentliche Website und das dauerhaft erreichbare Archiv erlauben. Alternativ eine passende authentische Fotografie aus einer seriösen Quelle mit eindeutig belegter Wiederveröffentlichungslizenz, beispielsweise einer geeigneten Creative-Commons-Lizenz, unter Einhaltung aller Auflagen. Ein frei aufrufbares Pressebild ist nicht automatisch freigegeben. Medien- und Agenturfotos ohne entsprechende Rechte niemals kopieren, einbetten oder als Screenshot verwenden. Auch fremdgehostete Bilder nur einbinden, wenn dies ausdrücklich zulässig ist.
+**Abwechslung und Freigabe**
 
-Urheber beziehungsweise Rechteinhaber, Quelle, konkrete Nutzungsgrundlage, Lizenzlink und erforderliche Namensnennung gehören direkt sichtbar und anklickbar zum Foto. Bei älteren Aufnahmen Datum und Archivcharakter direkt am Bild kenntlich machen. Archivfotos dürfen nicht als aktuelle Ereignisaufnahmen erscheinen. Wenn die Lizenz lokales Hosting erlaubt, das Foto unter einem datumsbezogenen Pfad in `assets/lead/` speichern und dauerhaft für das Archiv erhalten. Andernfalls nur eine nachweislich erlaubte Einbindung verwenden.
+Vor der Auswahl die Titelbilder der letzten zehn produktiven Ausgaben einschließlich der Startseite vergleichen. Wiederholungen und fast identische Motive vermeiden, auch wenn Dateinamen oder Ausschnitte abweichen. Wikipedia und Wikimedia Commons nur als Ausweichquelle verwenden, wenn kein passendes aktuelles Originalfoto verfügbar und nutzbar ist. Für jedes Bild die Freigabe für diese öffentlich erreichbare redaktionelle Website und das dauerhafte Archiv anhand der Quelle oder Lizenz prüfen. Eine vorhandene passende Freigabe genügt.
+
+**Bildnachweis**
+
+Am unteren Bildrand eine kurze, gut lesbare und anklickbare Zeile in `figure.lead-photo > figcaption.lead-photo-credit` anzeigen. Die Form „© Name · Quelle · Lizenz“ verwenden, soweit sie der vorgeschriebenen Namensnennung entspricht. Originalquelle und Nutzungsbedingungen verlinken. Erforderliche Angaben wie Fotograf, Agentur oder Änderungen übernehmen. Bei gemeinfreien Bildern den tatsächlichen Rechtevermerk angeben. Archivaufnahmen mit Motiv und Datum kenntlich machen. Der Hinweis darf keine wichtigen Bildteile verdecken. Die Bilddatei selbst unverändert lassen. Wenn die Lizenz lokales Hosting erlaubt, die Datei unter einem datumsbezogenen Pfad in `assets/lead/` speichern und dauerhaft für das Archiv erhalten. Andernfalls nur eine ausdrücklich erlaubte Einbindung verwenden.
 
 **Verpflichtende Prüfung des tatsächlichen Bildausschnitts:** Vor der Veröffentlichung kontrollieren, dass das Originalfoto wirklich geladen wird und die relevanten Personen, Gesichter, Werke oder Produkte auf der Desktop Website deutlich erkennbar und nicht abgeschnitten sind. Insbesondere keine abgeschnittenen Köpfe, verdeckten Gesichter oder irreführenden Anschnitte. Bildausschnitt, `object-fit` und `object-position` für die tatsächliche Desktop Darstellung passend einstellen. Die Textüberlagerung muss lesbar bleiben; Bildquelle und Urheber ebenfalls. Verbindlich sind Sichtprüfungen auf unterschiedlichen Desktop Browserbreiten sowie nach GitHub Pages Deployment. Mobile Bildprüfungen sind nicht erforderlich. Ein bloßer HTML Check oder ein erfolgreicher GitHub Commit ersetzt keine visuelle Bildprüfung. Ist eine visuelle Kontrolle nicht möglich, darf eine einwandfreie Darstellung nicht behauptet werden.
 
