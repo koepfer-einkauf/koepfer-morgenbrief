@@ -1,6 +1,6 @@
 # KOEPFER Morgenbrief
 
-Stand: 14. Dezember 2026
+Stand: 15. Dezember 2026
 
 ## Projektzweck
 
@@ -26,7 +26,7 @@ Jeder reguläre Werktagslauf soll eine vollständige neue Ausgabe veröffentlich
 
 Samstags und sonntags wird keine Ausgabe erstellt und keine Root Ausgabe archiviert.
 
-Die tägliche Produktion arbeitet direkt auf `main`.
+Jede neue Ausgabe erscheint direkt auf `main` in der `index.html` im Repository-Stamm. Der feste [Hauptlink](https://koepfer-einkauf.github.io/koepfer-morgenbrief/) führt immer zur aktuellen Ausgabe. Ein Entwurf, ein Anhang oder eine Testseite allein erfüllt den Veröffentlichungsauftrag nicht.
 
 Der Ordner `testumgebung/` wird im produktiven Morgenbrief niemals verändert. Er wird weder archiviert noch als produktive Quelle für bereits veröffentlichte Meldungen behandelt.
 
@@ -110,7 +110,7 @@ Ein Update zu einer bereits produktiv berichteten Entwicklung wird nur veröffen
 16. Neue Root Ausgabe aus der aktuellen Mastervorlage erzeugen.
 17. Vor Veröffentlichung die vorbereitete Ausgabe validieren.
 18. Root `index.html` aktualisieren.
-19. GitHub Stand prüfen. Nach erfolgreichem Commit keine Veröffentlichungskontrolle abwarten.
+19. Änderungen auf GitHub prüfen, das Deployment abwarten und die öffentliche Startseite sowie das Archiv kontrollieren. Die Veröffentlichung erst bestätigen, wenn die Startseite das heutige Berliner Ausgabedatum und die neue Hauptmeldung zeigt. Bei Verzögerungen erneut prüfen und einen noch offenen Status ausdrücklich melden.
 
 ## Feedback, Bewertungen und Wünsche
 
@@ -203,6 +203,15 @@ Das KOEPFER Logo bleibt unverändert:
 
 Die Datei `assets/koepfer-logo.svg` wird bei täglichen Ausgaben nicht verändert.
 
+## Quellenverzeichnis
+
+Maßgeblich ist die korrigierte Darstellung vom 15. Dezember 2026. Die aktuelle produktive Startseite bleibt die Mastervorlage.
+
+* Die fortlaufend nummerierte Liste `#quellen ol.sources` hat auf dem Desktop zwei Spalten mit 36 px Abstand und bis einschließlich 640 px Breite eine Spalte.
+* Jede reguläre Meldung erhält in derselben Reihenfolge und mit derselben Nummer wie im Nachrichtenteil einen Eintrag. Direkt unter der Überschrift stehen nach einem `<br>` die zugehörigen Quellenlinks nebeneinander mit natürlichem Zeilenumbruch. Weitere Quellen folgen als kompakte, einzeln verlinkte Einträge.
+* Im Verzeichnis einfache Links ohne die Artikelklasse `source` verwenden. Die Regel `.sources a` mit `display:inline`, `margin-top:0` und `font:inherit` erhalten. Zwischen den Einträgen bleiben 9 px Abstand. Überschrift und zugehörige Links bleiben zusammen in einer Spalte.
+* Vor und nach der Veröffentlichung Nummerierung, Titel, Linkziele und Abstände mit der Vorlage abgleichen. Abweichungen vor der Freigabe korrigieren.
+
 ## Titelbild und Lead Foto
 
 **Verbindlich für jede reguläre werktägliche Ausgabe: Ausschließlich ein echtes Foto als Titelbild. Niemals eine Grafik, Illustration, SVG Ausweichillustration, KI generiertes Bild, Fotomontage oder künstlich erzeugtes fotorealistisches Motiv als Ersatz veröffentlichen.** Ein Fehlen eines geeigneten Fotos erlaubt ausdrücklich keine Ausnahme.
@@ -215,7 +224,11 @@ Urheber beziehungsweise Rechteinhaber, Quelle, konkrete Nutzungsgrundlage, Lizen
 
 **Verpflichtende Prüfung des tatsächlichen Bildausschnitts:** Vor der Veröffentlichung kontrollieren, dass das Originalfoto wirklich geladen wird und die relevanten Personen, Gesichter, Werke oder Produkte auf der Desktop Website deutlich erkennbar und nicht abgeschnitten sind. Insbesondere keine abgeschnittenen Köpfe, verdeckten Gesichter oder irreführenden Anschnitte. Bildausschnitt, `object-fit` und `object-position` für die tatsächliche Desktop Darstellung passend einstellen. Die Textüberlagerung muss lesbar bleiben; Bildquelle und Urheber ebenfalls. Verbindlich sind Sichtprüfungen auf unterschiedlichen Desktop Browserbreiten sowie nach GitHub Pages Deployment. Mobile Bildprüfungen sind nicht erforderlich. Ein bloßer HTML Check oder ein erfolgreicher GitHub Commit ersetzt keine visuelle Bildprüfung. Ist eine visuelle Kontrolle nicht möglich, darf eine einwandfreie Darstellung nicht behauptet werden.
 
-**Zusätzliche verbindliche Bildgrößen- und Zuschnittkontrolle vor JEDEM Veröffentlichen:** Die echte Bilddatei laden und Originalbreite, Originalhöhe, Seitenverhältnis und ausreichende Auflösung mit dem tatsächlich gerenderten Bildbereich vergleichen. Die Seite mindestens mit 820 px, 1024 px, 1280 px und 1440 px Desktop Browserbreite rendern, Screenshots tatsächlich ansehen und Bildhöhe, Skalierung, `object-fit`, `object-position`, Textüberlagerung und Bildnachweis prüfen. Die Hauptpersonen müssen mit vollständig sichtbaren Köpfen und Gesichtern sowie ausreichend Rand dargestellt sein; bei Fahrzeugen, Produkten oder Werken muss das für die Nachricht wesentliche Motiv vollständig und eindeutig erkennbar bleiben. Weder durch Container-Zuschnitt noch durch Bildpositionierung oder Textüberlagerung darf das Hauptmotiv verdeckt oder abgeschnitten werden. Bei Mängeln einen besseren Originalzuschnitt beziehungsweise ein passendes echtes Foto wählen, Position und Desktop Darstellung korrigieren und **alle genannten Desktop Fensterbreiten erneut mit Sichtprüfung testen**, bis das Ergebnis stimmt. Quellformat, Bildabmessungen oder eine bloße technische Bildprüfung beweisen nicht, dass der sichtbare Ausschnitt korrekt ist. Ohne tatsächliche visuelle Prüfung keine Veröffentlichung der neuen Root Ausgabe.
+**Zusätzliche verbindliche Bildgrößen- und Zuschnittkontrolle vor JEDEM Veröffentlichen:** Die echte Bilddatei laden und Originalbreite, Originalhöhe, Seitenverhältnis und ausreichende Auflösung mit dem tatsächlich gerenderten Bildbereich vergleichen. Die Seite mindestens mit 820 px, 1024 px, 1280 px und 1440 px Desktop Browserbreite rendern, Screenshots tatsächlich ansehen und Bildhöhe, Skalierung, `object-fit`, `object-position`, Textüberlagerung und Bildnachweis prüfen. Die Hauptpersonen müssen mit vollständig sichtbaren Köpfen und Gesichtern sowie ausreichend Rand dargestellt sein; bei Fahrzeugen, Produkten oder Werken muss das für die Nachricht wesentliche Motiv vollständig und eindeutig erkennbar bleiben. Weder durch Container-Zuschnitt noch durch Bildpositionierung oder Textüberlagerung darf das Hauptmotiv verdeckt oder abgeschnitten werden. Bei Mängeln einen besseren Originalzuschnitt beziehungsweise ein passendes echtes Foto wählen, Position und Desktop Darstellung korrigieren und **alle genannten Desktop Fensterbreiten erneut mit Sichtprüfung testen**, bis das Ergebnis stimmt. Quellformat, Bildabmessungen oder eine bloße technische Bildprüfung beweisen nicht, dass der sichtbare Ausschnitt korrekt ist. Bei technisch nicht verfügbarer Browserprüfung gilt die folgende Ausnahme.
+
+**Ausnahme bei technischem Ausfall der Browserprüfung**
+
+Ist die Browserprüfung trotz eines erneuten Versuchs technisch nicht möglich, darf dieser Ausfall allein die Veröffentlichung am Hauptlink nicht verhindern. Vor der Veröffentlichung die Originalaufnahme direkt ansehen, Bilddatei, Maße, Seitenverhältnis und Nutzungsrechte prüfen sowie die unveränderten Layoutregeln der Mastervorlage für Bild, Bildnachweis und Quellen kontrollieren. HTML, Links, Kartenmarker und Navigation technisch prüfen. Nach dem Deployment Startseite, Archiv und Titelbild per HTTP abrufen und mit den freigegebenen Dateien vergleichen. Die ausgefallenen Sichtprüfungen im Status ausdrücklich nennen. Dies gilt nur für technisch unmögliche Browserprüfungen. Erkannte Mängel sind zu beheben. Alle übrigen Pflichtprüfungen und das Verbot von Supabase-Zugriffen bleiben bestehen.
 
 
 **Ausgabe auch bei schwierigem Fotofund jeden regulären Werktag erstellen und veröffentlichen:** Fehlt für die erste Hauptmeldung das ideale aktuelle Originalfoto, ist das ausdrücklich kein Grund, die Tagesausgabe wegen des Titelbilds ausfallen zu lassen. Stattdessen so lange zulässige echte Fotoalternativen prüfen, bis ein geeignetes Motiv feststeht. Bevorzugt zuerst ein anderes echtes Foto derselben Person, desselben Unternehmens, Produkts, Werks oder Orts; danach ein sachlich zur Meldung passendes echtes Archivfoto oder ein anderes authentisches Fotomotiv mit eindeutigem Themenbezug. Bei Archiv- oder Symbolfotos klar am Bild erläutern, was tatsächlich abgebildet ist und dass es sich nicht um das aktuelle Ereignis handelt. Nur falls notwendig eine nach redaktioneller Relevanz vergleichbare andere Hauptmeldung mit verfügbarem echtem Foto als Lead verwenden und die ursprüngliche wichtige Meldung weiterhin im Nachrichtenteil behalten. Ein fehlendes Foto aus dem verlinkten Artikel und ein misslungener erster Bildzuschnitt dürfen die Ausgabe nicht verhindern. Bei unpassendem Zuschnitt ein anderes Foto wählen und die Desktop Sichtprüfung wiederholen. **Niemals Grafiken, Illustrationen oder KI Bilder verwenden; niemals unlizenzierte, falsch zugeordnete oder irreführende Fotos veröffentlichen.** Der verpflichtende reguläre Tageslauf und alle übrigen Sicherheits- und Qualitätsprüfungen bleiben bestehen.
@@ -299,8 +312,8 @@ Vor dem Root Update wird mindestens geprüft:
 * keine alternative Inline Feedbacklogik wurde erzeugt
 * Titelbild ist zwingend eine echte Fotografie des konkreten Hauptthemas, niemals SVG, KI Bild, Grafik oder Illustration
 * Bildrechte für die öffentliche Website einschließlich dauerhafter Archivierung sind vorab belegt; Bildquelle, Urheber und Lizenz sind direkt beim Foto sichtbar und verlinkt
-* Bilddateiabmessungen, Seitenverhältnis und ausreichende Auflösung gegen die Anzeigegröße geprüft; Screenshots der gerenderten Desktop Seite bei 820 px, 1024 px, 1280 px und 1440 px Browserbreite tatsächlich visuell kontrolliert; Köpfe, Gesichter und Hauptmotive sind vollständig sichtbar, durch Zuschnitt oder Text nicht verdeckt, der Bildnachweis ist lesbar
-* Quellenlinks sind vorhanden und anklickbar
+* Bilddateiabmessungen, Seitenverhältnis und ausreichende Auflösung gegen die Anzeigegröße geprüft; Screenshots der gerenderten Desktop Seite bei 820 px, 1024 px, 1280 px und 1440 px Browserbreite tatsächlich visuell kontrolliert; Köpfe, Gesichter und Hauptmotive sind vollständig sichtbar, durch Zuschnitt oder Text nicht verdeckt, der Bildnachweis ist lesbar (bei technischem Browserausfall gilt die Ausnahme im Abschnitt „Titelbild und Lead Foto“)
+* Quellenverzeichnis entspricht der bestätigten Vorlage, alle Meldungen sind korrekt zugeordnet und die Quellenlinks sind vorhanden und anklickbar
 * der verpflichtende deutsche Nachrichtencheck wurde durchgeführt
 * es fehlt kein erkennbar großes deutsches Wirtschafts, Industrie oder Automotive Ereignis aus der aktuellen Nachrichtenlage
 * Meldungen mit hoher unmittelbarer Tagesrelevanz sind im oberen Bereich angemessen priorisiert
@@ -324,7 +337,7 @@ Nach dem GitHub Update wird mindestens geprüft:
 * Anzahl der blauen Marker entspricht der Zahl der regulären Meldungen
 * regionale Rubrik ist sichtbar
 * Links weisen keine offensichtlichen Fehler auf
-* echtes Titelbild lädt fehlerfrei; GitHub Pages Desktop Darstellung samt Bildgröße und Zuschnitt nach Deployment bei 820 px, 1024 px, 1280 px und 1440 px erneut per Browser und Screenshot geprüft; alle relevanten Köpfe, Gesichter, Produkte oder Werke bleiben vollständig sichtbar; Bildnachweis ist lesbar und Archivnutzung zulässig
+* echtes Titelbild lädt fehlerfrei; GitHub Pages Desktop Darstellung samt Bildgröße und Zuschnitt nach Deployment bei 820 px, 1024 px, 1280 px und 1440 px erneut per Browser und Screenshot geprüft; alle relevanten Köpfe, Gesichter, Produkte oder Werke bleiben vollständig sichtbar; Bildnachweis ist lesbar und Archivnutzung zulässig (bei technischem Browserausfall gilt die Ausnahme im Abschnitt „Titelbild und Lead Foto“)
 * Desktop Layout entspricht weiterhin der Mastervorlage; bestehende mobile und responsive Funktionen werden nicht verändert
 
 Zusätzlich wird der GitHub Änderungsumfang kontrolliert, damit keine unbeabsichtigten Dateien verändert wurden.
